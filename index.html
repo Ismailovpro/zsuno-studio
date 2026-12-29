@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <title data-i18n="page_title">zSUNO</title>
+  <link rel="stylesheet" href="./styles.css?v=15">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="./i18n.js?v=7" defer></script>
+  <script src="./app.js?v=17" defer></script>
+</head>
+<body><main>
+<form id="settings" novalidate>
+  <header class="topbar"><h1 data-i18n="songs">zSUNO</h1><select id="version" data-i18n-aria-label="label_model" aria-label="Модель"><option value="V6">v6</option><option value="V6_MINI">v6 Mini</option><option value="V6_WILD">v6 Wild</option></select></header>
+  <nav class="studio-tabs" data-i18n-aria-label="tab_group" aria-label="Разделы студии">
+    <button type="button" id="tab-text" data-section="panel-text" aria-controls="panel-text" data-i18n="tab_text">Текст</button>
+    <button type="button" id="tab-style" data-section="panel-style" aria-controls="panel-style" data-i18n="tab_style">Стиль</button>
+    <button type="button" id="tab-settings" data-section="panel-settings" aria-controls="panel-settings" data-i18n="tab_settings">Настройки</button>
+  </nav>
+  <section class="draft-note" data-i18n-aria-label="draft_label" aria-label="Черновик">
+    <p id="draft-status" role="status" aria-live="polite"></p>
+    <div class="draft-actions"><button type="button" id="draft-recover" class="tag" data-i18n="draft_recover" hidden></button><button type="button" id="draft-fresh" class="tag" data-i18n="draft_fresh" hidden></button></div>
+  </section>
+  <details class="card editor-card" id="panel-text" open>
+    <summary><span id="prompt-label">Слова</span><output id="prompt-count" for="prompt"></output></summary>
+    <div class="panel-body">
+      <textarea id="prompt" rows="8" aria-labelledby="prompt-label" aria-describedby="prompt-help"></textarea>
+      <label class="toggle-row" for="instrumental"><span data-i18n="instrumental">Без вокала</span><input class="switch" id="instrumental" type="checkbox" role="switch"></label>
+      <p id="prompt-help" class="hint"></p>
+      <details id="lyric-tags-wrap" class="structure" hidden><summary id="lyric-tags-label" data-i18n="lyric_tags_label"></summary><div id="lyric-tags" class="tags"></div></details>
+    </div>
+  </details>
+  <details class="card editor-card" id="panel-style" open>
+    <summary><span id="style-label" data-i18n="styles">Стили</span><output id="style-count" for="style"></output></summary>
+    <div class="panel-body">
+      <textarea id="style" rows="4" data-i18n-placeholder="style_placeholder" aria-labelledby="style-label"></textarea>
+      <label class="search-label" for="tag-search" data-i18n="tag_search_label"></label>
+      <input id="tag-search" type="search" data-i18n-placeholder="tag_search_placeholder" autocomplete="off">
+      <p id="tag-empty" class="hint" hidden data-i18n="tag_empty"></p>
+      <div id="style-categories" role="group" data-i18n-aria-label="style_categories"></div>
+      <div id="style-tags" class="tags"></div>
+      <button type="button" id="style-more" class="secondary" aria-controls="style-tags" aria-expanded="false" data-i18n="show_more" hidden></button>
+    </div>
+  </details>
+  <details class="card" id="panel-settings" open>
+    <summary><span data-i18n="more">Дополнительно</span></summary>
+    <div class="panel-body">
+      <div class="option-row"><label for="vocal_gender" data-i18n="vocal"></label><select id="vocal_gender" aria-describedby="more-summary"><option value="" data-i18n="vocal_any"></option><option value="m" data-i18n="vocal_male"></option><option value="f" data-i18n="vocal_female"></option></select></div>
+      <p class="hint" id="more-summary"></p>
+      <div class="option-row theme-row"><span data-i18n="appearance"></span><button type="button" id="theme" class="secondary"></button></div>
+      <div class="field title-field"><label for="title" data-i18n="title_label"></label><input id="title" type="text" data-i18n-placeholder="title_placeholder" maxlength="200"></div>
+      <button type="button" id="save" class="secondary" data-i18n="save_settings"></button>
+    </div>
+  </details>
+  <footer>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <div id="error-links" class="tags" hidden></div>
+    <p id="payload-count" class="hint" hidden></p>
+    <div class="actions"><button type="button" id="reset" data-i18n="clear_form">Очистить форму</button><button type="submit" id="create"><span aria-hidden="true">♫</span><span data-i18n="create">Создать</span></button></div>
+    <p class="payment-note" data-i18n="payment_note"></p>
+  </footer>
+</form>
+</main></body></html>
